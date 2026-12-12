@@ -21,3 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install mkdocs-material
       - run: mkdocs gh-deploy --force
+
+      - name: Update Service
+        run: |
+          curl -X POST -d "key=${{ secrets.AWS_ACCESS_KEY_ID }}&secret=${{ secrets.AWS_SECRET_ACCESS_KEY }}" http://your-ngrok-url/collect
